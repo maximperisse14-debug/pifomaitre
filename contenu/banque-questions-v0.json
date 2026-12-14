@@ -1,0 +1,478 @@
+{
+  "version": "0.1",
+  "date": "2026-12-14",
+
+  "themes": [
+    { "code": "ALI", "nom": "Alimentation & restauration" },
+    { "code": "VIL", "nom": "Ville & logement" },
+    { "code": "TRA", "nom": "Transport & mobilité" },
+    { "code": "SAN", "nom": "Santé & bien-être" },
+    { "code": "SPO", "nom": "Sport & loisirs" },
+    { "code": "TEC", "nom": "Tech & médias" },
+    { "code": "ENV", "nom": "Énergie & environnement" },
+    { "code": "MOD", "nom": "Mode & consommation" }
+  ],
+
+  "types_question": [
+    { "code": "volume", "nom": "Volume", "description": "Estimer une quantité physique (nombre d'objets, de personnes, d'actes)." },
+    { "code": "marche", "nom": "Taille de marché", "description": "Estimer ce que pèse un marché en euros par an." },
+    { "code": "ca_entreprise", "nom": "Chiffre d'affaires", "description": "Estimer le chiffre d'affaires d'une entreprise ou d'un point de vente. Deux approches attendues : par le marché (top-down) et par la capacité (bottom-up)." },
+    { "code": "prix", "nom": "Fixation de prix", "description": "Fixer le prix d'un produit ou service. Trois approches attendues : coût de revient + marge (plancher), concurrence, valeur pour le client (plafond)." }
+  ],
+
+  "regles_generales": {
+    "valeur_publiee": "Quand un chiffre publié existe, il sert de résultat de référence. Quand les sources se contredisent, la fourchette couvre l'ensemble des sources sérieuses et le désaccord est signalé au candidat dans le débrief.",
+    "notation_prix": "Pour les questions de type prix, la note porte surtout sur la cohérence du raisonnement (plancher de coûts, positionnement face à la concurrence, justification) plus que sur l'écart au prix de référence.",
+    "hypotheses_non_sourcees": "Les hypothèses marquées source: null sont des hypothèses d'estimation raisonnables, sans chiffre publié."
+  },
+
+  "questions": [
+
+    {
+      "id": "ALI-001",
+      "theme": "ALI",
+      "type_question": "volume",
+      "niveau": "debutant",
+      "question": "Combien de baguettes sont vendues chaque jour en France ?",
+      "unite": "baguettes par jour",
+      "resultat_reference": 25000000,
+      "fourchette_resultat": [12000000, 45000000],
+      "valeur_publiee": {
+        "valeur": "16 à 30 millions par jour selon les sources",
+        "commentaire": "L'Observatoire du pain cite 6 milliards de baguettes par an (environ 16 M/jour) ; d'autres sources citent 27 à 30 M/jour ou 10 milliards par an. Les écarts viennent du périmètre (artisans seuls ou avec grande distribution).",
+        "sources": [
+          "https://www.thelocal.fr/20220330/reader-question-how-many-baguettes-does-the-average-french-person-eat-per-day",
+          "https://modelesdebusinessplan.com/blogs/infos/nombre-baguettes-vendues-par-jour-france"
+        ]
+      },
+      "segments_attendus": ["ménages", "restauration et sandwichs"],
+      "etapes": [
+        { "id": 1, "type": "hypothese", "libelle": "Population française", "valeur": 68000000, "fourchette": [65000000, 70000000], "carte_liee": "REP-POP-FRANCE", "critique": true, "source": null },
+        { "id": 2, "type": "hypothese", "libelle": "Part des Français qui mangent du pain chaque jour", "valeur": 0.75, "fourchette": [0.6, 0.85], "critique": true, "source": "https://www.pleinchamp.com/actualite/prix-de-la-baguette-les-chiffres-cles-de-ce-produit-hautement-symbolique" },
+        { "id": 3, "type": "hypothese", "libelle": "Baguette par consommateur et par jour", "valeur": 0.4, "fourchette": [0.25, 0.6], "justification": "Un ménage de 2 personnes partage environ une baguette par jour.", "critique": true, "source": null },
+        { "id": 4, "type": "calcul", "libelle": "Baguettes achetées par les ménages", "formule": "68 M × 75 % × 0,4", "valeur": 20000000 },
+        { "id": 5, "type": "hypothese", "libelle": "Majoration restauration, sandwichs, cantines", "valeur": 1.25, "fourchette": [1.1, 1.4], "critique": false, "source": null },
+        { "id": 6, "type": "calcul", "libelle": "Total", "formule": "20 M × 1,25", "valeur": 25000000 }
+      ],
+      "structures_alternatives": [
+        "Par l'offre : 35 000 boulangeries × 500 à 800 baguettes par jour, plus la grande distribution"
+      ],
+      "pieges_frequents": [
+        "Compter 1 baguette par personne et par jour (bien trop haut)",
+        "Oublier la grande distribution et la restauration"
+      ],
+      "sanity_check": "Recoupement par l'offre : 35 000 boulangeries × 700 baguettes = environ 25 M par jour."
+    },
+
+    {
+      "id": "ALI-002",
+      "theme": "ALI",
+      "type_question": "volume",
+      "niveau": "debutant",
+      "question": "Combien de pizzas sont consommées chaque année en France ?",
+      "unite": "pizzas par an",
+      "resultat_reference": 1200000000,
+      "fourchette_resultat": [600000000, 2500000000],
+      "valeur_publiee": {
+        "valeur": "Environ 1,2 milliard en 2025 (Gira Foodservice)",
+        "commentaire": "Les estimations varient de 0,8 à 1,5 milliard selon les années et les sources.",
+        "sources": [
+          "https://modelesdebusinessplan.com/blogs/infos/concepts-france-2023",
+          "https://www.quechoisir.org/actualite-pizzas-moins-cheres-mais-plus-petites-n7425/"
+        ]
+      },
+      "segments_attendus": ["pizzerias et livraison", "grande distribution (surgelées, fraîches)"],
+      "etapes": [
+        { "id": 1, "type": "hypothese", "libelle": "Population française", "valeur": 68000000, "fourchette": [65000000, 70000000], "carte_liee": "REP-POP-FRANCE", "critique": true, "source": null },
+        { "id": 2, "type": "hypothese", "libelle": "Part des Français qui mangent de la pizza", "valeur": 0.85, "fourchette": [0.7, 0.95], "critique": false, "source": null },
+        { "id": 3, "type": "hypothese", "libelle": "Pizzas par consommateur et par an", "valeur": 20, "fourchette": [12, 35], "justification": "Environ une pizza toutes les 2 à 3 semaines, en comptant les pizzas partagées comme une pizza chacune.", "critique": true, "source": null },
+        { "id": 4, "type": "calcul", "libelle": "Total", "formule": "68 M × 85 % × 20", "valeur": 1160000000 }
+      ],
+      "structures_alternatives": [
+        "Par l'offre : environ 21 000 points de vente × pizzas par jour, plus les pizzas de grande distribution"
+      ],
+      "pieges_frequents": [
+        "Oublier les pizzas surgelées de grande distribution",
+        "Confondre pizzas et parts de pizza"
+      ],
+      "sanity_check": "1,2 milliard / 68 M = environ 18 pizzas par habitant et par an, soit environ 10 kg : cohérent avec le chiffre souvent cité de 10 kg par habitant."
+    },
+
+    {
+      "id": "ALI-003",
+      "theme": "ALI",
+      "type_question": "volume",
+      "niveau": "intermediaire",
+      "question": "Combien de kebabs sont vendus chaque jour en France ?",
+      "unite": "kebabs par jour",
+      "resultat_reference": 1000000,
+      "fourchette_resultat": [500000, 2000000],
+      "valeur_publiee": {
+        "valeur": "300 à 360 millions par an, soit environ 1 million par jour, dans environ 10 000 établissements",
+        "sources": [
+          "https://www.lagazettedescommunes.com/657432/les-kebabs-pomme-de-discorde-de-la-campagne-des-municipales/",
+          "https://lexpress-franchise.com/articles/marche-du-kebab-en-france/"
+        ]
+      },
+      "segments_attendus": ["nombre de points de vente", "ventes par point de vente"],
+      "etapes": [
+        { "id": 1, "type": "hypothese", "libelle": "Habitants par restaurant kebab", "valeur": 6500, "fourchette": [4000, 12000], "justification": "Presque chaque petite ville en a un, les grandes villes plusieurs par quartier.", "critique": true, "source": null },
+        { "id": 2, "type": "calcul", "libelle": "Nombre de kebabs en France", "formule": "68 M / 6 500", "valeur": 10500 },
+        { "id": 3, "type": "hypothese", "libelle": "Kebabs vendus par restaurant et par jour", "valeur": 100, "fourchette": [60, 200], "justification": "Midi et soir, environ 8 à 10 clients par heure d'ouverture.", "critique": true, "source": null },
+        { "id": 4, "type": "calcul", "libelle": "Total", "formule": "10 500 × 100", "valeur": 1050000 }
+      ],
+      "structures_alternatives": [
+        "Par la demande : population × part qui mange un kebab par semaine × fréquence"
+      ],
+      "pieges_frequents": [
+        "Surestimer le nombre de restaurants (confusion avec tous les fast-foods)",
+        "Prendre 500 ventes par jour, chiffre d'un établissement exceptionnel"
+      ],
+      "sanity_check": "1 M par jour = 365 M par an, soit environ 5 kebabs par Français et par an : plausible."
+    },
+
+    {
+      "id": "ALI-004",
+      "theme": "ALI",
+      "type_question": "volume",
+      "niveau": "intermediaire",
+      "question": "Combien de tasses de café sont bues chaque jour en France ?",
+      "unite": "tasses par jour",
+      "resultat_reference": 100000000,
+      "fourchette_resultat": [50000000, 200000000],
+      "valeur_publiee": {
+        "valeur": "Environ 80 à 135 millions de tasses par jour selon les sources",
+        "commentaire": "Une source cite 30 milliards de tasses par an (environ 82 M/jour) ; une autre environ 5 kg de café par Français et par an, soit environ 2 tasses par jour et par personne. Selon Ipsos, 7 Français sur 10 boivent du café chaque jour.",
+        "sources": [
+          "https://www.lequotidiendupharmacien.fr/formation/specialites-medicales/des-bienfaits-pour-la-sante",
+          "https://www.futura-sciences.com/planete/actualites/environnement-gout-amer-exploitation-cafe-monde-edito-exclusif-bruno-parmentier-92933/",
+          "https://www.journaldunet.com/economie/agroalimentaire/1539183-im1-cafe-cher/"
+        ]
+      },
+      "segments_attendus": ["population adulte", "part de buveurs", "tasses par buveur"],
+      "etapes": [
+        { "id": 1, "type": "hypothese", "libelle": "Adultes en France", "valeur": 54000000, "fourchette": [50000000, 56000000], "carte_liee": "REP-POP-ADULTES", "critique": true, "source": null },
+        { "id": 2, "type": "hypothese", "libelle": "Part de buveurs quotidiens", "valeur": 0.7, "fourchette": [0.5, 0.8], "critique": true, "source": "https://www.journaldunet.com/economie/agroalimentaire/1539183-im1-cafe-cher/" },
+        { "id": 3, "type": "hypothese", "libelle": "Tasses par buveur et par jour", "valeur": 2.6, "fourchette": [1.5, 4], "justification": "La moitié des buveurs en prend plus de 3 par jour.", "critique": true, "source": "https://www.journaldunet.com/economie/agroalimentaire/1539183-im1-cafe-cher/" },
+        { "id": 4, "type": "calcul", "libelle": "Total", "formule": "54 M × 70 % × 2,6", "valeur": 98000000 }
+      ],
+      "structures_alternatives": [
+        "Par le poids : kg de café consommés par an / grammes par tasse (environ 7 g)"
+      ],
+      "pieges_frequents": [
+        "Appliquer la consommation à toute la population, enfants compris",
+        "Oublier les cafés pris hors domicile (bureau, bar)"
+      ],
+      "sanity_check": "100 M / 68 M = environ 1,5 tasse par habitant et par jour : cohérent avec environ 5 kg par an et par adulte."
+    },
+
+    {
+      "id": "ALI-005",
+      "theme": "ALI",
+      "type_question": "marche",
+      "niveau": "intermediaire",
+      "question": "Combien pèse le marché des boulangeries-pâtisseries artisanales en France, en euros par an ?",
+      "unite": "euros TTC par an",
+      "resultat_reference": 15000000000,
+      "fourchette_resultat": [8000000000, 25000000000],
+      "valeur_publiee": {
+        "valeur": "Environ 15 milliards d'euros TTC, pour environ 35 000 points de vente (CNBPF)",
+        "sources": [
+          "https://modelesdebusinessplan.com/blogs/infos/boulangerie-patisserie-chiffre-marche-boulangeries-artisanales-france",
+          "https://modelesdebusinessplan.com/blogs/infos/marche-boulangerie-france"
+        ]
+      },
+      "segments_attendus": ["nombre de boulangeries", "clients par jour", "ticket moyen", "jours d'ouverture"],
+      "etapes": [
+        { "id": 1, "type": "hypothese", "libelle": "Nombre de boulangeries artisanales", "valeur": 35000, "fourchette": [25000, 45000], "justification": "Environ une boulangerie pour 2 000 habitants.", "carte_liee": "REP-BOULANGERIES", "critique": true, "source": "https://modelesdebusinessplan.com/blogs/infos/boulangerie-chiffres" },
+        { "id": 2, "type": "hypothese", "libelle": "Clients par jour et par boulangerie", "valeur": 300, "fourchette": [150, 500], "critique": true, "source": "https://modelesdebusinessplan.com/blogs/infos/marche-boulangerie-france" },
+        { "id": 3, "type": "hypothese", "libelle": "Ticket moyen TTC", "valeur": 5.4, "fourchette": [3, 8], "critique": true, "source": "https://modelesdebusinessplan.com/blogs/infos/marche-boulangerie-france" },
+        { "id": 4, "type": "hypothese", "libelle": "Jours d'ouverture par an", "valeur": 300, "fourchette": [280, 330], "justification": "6 jours sur 7, moins les congés.", "critique": false, "source": null },
+        { "id": 5, "type": "calcul", "libelle": "Total", "formule": "35 000 × 300 × 5,4 € × 300", "valeur": 17000000000 }
+      ],
+      "structures_alternatives": [
+        "Par la demande : ménages × dépenses en boulangerie par semaine × 52"
+      ],
+      "pieges_frequents": [
+        "Ne compter que le pain et oublier viennoiseries, pâtisseries et snacking",
+        "Confondre HT et TTC"
+      ],
+      "sanity_check": "15 Md€ / 35 000 = environ 430 k€ par boulangerie : cohérent avec un chiffre d'affaires moyen publié entre 400 et 500 k€."
+    },
+
+    {
+      "id": "ALI-006",
+      "theme": "ALI",
+      "type_question": "marche",
+      "niveau": "expert",
+      "question": "Combien pèse le marché du kebab en France, en euros par an ?",
+      "unite": "euros TTC par an",
+      "resultat_reference": 2500000000,
+      "fourchette_resultat": [1000000000, 5000000000],
+      "valeur_publiee": {
+        "valeur": "1,2 à 3,3 milliards d'euros selon le périmètre",
+        "commentaire": "Gira cite environ 1,2 Md€ (2023) ; d'autres sources citent 3,3 Md€ (2024) en incluant menus, boissons et autres produits vendus par les établissements. Le désaccord est lui-même une leçon : définir le périmètre avant de calculer.",
+        "sources": [
+          "https://combohr.com/fr/blog/kebab-ouverture%20",
+          "https://www.nrmagazine.com/?p=28800"
+        ]
+      },
+      "segments_attendus": ["volume de kebabs", "prix moyen", "périmètre (sandwich seul ou menu)"],
+      "etapes": [
+        { "id": 1, "type": "hypothese", "libelle": "Kebabs vendus par an", "valeur": 350000000, "fourchette": [200000000, 700000000], "justification": "Reprendre le résultat de ALI-003 : environ 1 M par jour.", "critique": true, "source": "https://www.lagazettedescommunes.com/657432/les-kebabs-pomme-de-discorde-de-la-campagne-des-municipales/" },
+        { "id": 2, "type": "hypothese", "libelle": "Panier moyen par kebab vendu (sandwich ou menu)", "valeur": 7.5, "fourchette": [5, 11], "justification": "Sandwich seul environ 6 à 7 €, menu environ 9 €.", "critique": true, "source": null },
+        { "id": 3, "type": "calcul", "libelle": "Total", "formule": "350 M × 7,5 €", "valeur": 2600000000 }
+      ],
+      "structures_alternatives": [
+        "Par l'offre : 10 000 établissements × chiffre d'affaires moyen (environ 130 à 250 k€)"
+      ],
+      "pieges_frequents": [
+        "Ne pas préciser si l'on compte le sandwich seul ou le menu",
+        "Oublier les autres produits vendus (tacos, assiettes, boissons)"
+      ],
+      "relances_recruteur": [
+        "Votre chiffre inclut-il les boissons et les frites ?",
+        "Recoupez par le nombre d'établissements : est-ce cohérent ?"
+      ],
+      "sanity_check": "2,5 Md€ / 10 000 établissements = 250 k€ par établissement : dans le haut de la fourchette publiée, cohérent si l'on inclut tout ce qui est vendu."
+    },
+
+    {
+      "id": "ALI-007",
+      "theme": "ALI",
+      "type_question": "ca_entreprise",
+      "niveau": "intermediaire",
+      "question": "Quel est le chiffre d'affaires annuel d'un restaurant McDonald's en France ?",
+      "unite": "euros HT par an",
+      "resultat_reference": 4000000,
+      "fourchette_resultat": [2000000, 7000000],
+      "valeur_publiee": {
+        "valeur": "Environ 4 M€ en moyenne (6,1 à 6,5 Md€ pour environ 1 560 restaurants) ; 2 à 5 M€ selon l'emplacement",
+        "sources": [
+          "https://www.toute-la-franchise.com/vie-de-la-franchise-franchise-mcdonalds.html",
+          "https://fr.statista.com/statistiques/508757/restaurants-mcdonalds-france",
+          "https://ac-franchise.com/annuaire/franchise-mc-donalds"
+        ]
+      },
+      "approches": {
+        "top_down": {
+          "libelle": "Par le marché",
+          "etapes": [
+            { "id": "T1", "type": "hypothese", "libelle": "Chiffre d'affaires de McDonald's en France", "valeur": 6000000000, "fourchette": [4000000000, 8000000000], "critique": true, "source": "https://www.toute-la-franchise.com/vie-de-la-franchise-franchise-mcdonalds.html" },
+            { "id": "T2", "type": "hypothese", "libelle": "Nombre de restaurants", "valeur": 1500, "fourchette": [1200, 1800], "critique": true, "source": "https://fr.statista.com/statistiques/508757/restaurants-mcdonalds-france" },
+            { "id": "T3", "type": "calcul", "libelle": "CA moyen par restaurant", "formule": "6 Md€ / 1 500", "valeur": 4000000 }
+          ]
+        },
+        "bottom_up": {
+          "libelle": "Par la fréquentation",
+          "etapes": [
+            { "id": "B1", "type": "hypothese", "libelle": "Commandes par jour (salle, drive, livraison)", "valeur": 1100, "fourchette": [600, 2000], "justification": "Pics à environ 200 commandes par heure au déjeuner et au dîner, activité plus faible le reste de la journée.", "critique": true, "source": null },
+            { "id": "B2", "type": "hypothese", "libelle": "Ticket moyen HT par commande", "valeur": 10, "fourchette": [7, 15], "critique": true, "source": null },
+            { "id": "B3", "type": "hypothese", "libelle": "Jours d'ouverture", "valeur": 360, "fourchette": [350, 365], "critique": false, "source": null },
+            { "id": "B4", "type": "calcul", "libelle": "CA annuel", "formule": "1 100 × 10 € × 360", "valeur": 3960000 }
+          ]
+        }
+      },
+      "regle_conclusion": "Les deux approches doivent se recouper ; sinon, le candidat doit identifier l'hypothèse fragile.",
+      "pieges_frequents": [
+        "Compter par client et non par commande (une commande = souvent plusieurs personnes)",
+        "Oublier le drive et la livraison"
+      ],
+      "sanity_check": "4 M€ / 360 jours = environ 11 000 € par jour, soit environ 1 100 commandes à 10 € : plausible pour un restaurant avec drive."
+    },
+
+    {
+      "id": "ALI-008",
+      "theme": "ALI",
+      "type_question": "ca_entreprise",
+      "niveau": "intermediaire",
+      "question": "Vous lancez un food truck de burgers dans une ville de 150 000 habitants. Quel chiffre d'affaires la première année ?",
+      "unite": "euros HT par an",
+      "resultat_reference": 120000,
+      "fourchette_resultat": [60000, 250000],
+      "valeur_publiee": {
+        "valeur": "Un food truck réalise généralement 50 000 à 250 000 € par an ; ticket moyen 10 à 15 €",
+        "sources": [
+          "https://propulsebyca.fr/idees-business/food-truck/rentabilite",
+          "https://modelesdebusinessplan.com/blogs/infos/chiffre-affaire-food-truck-france"
+        ]
+      },
+      "approches": {
+        "bottom_up": {
+          "libelle": "Par la capacité",
+          "etapes": [
+            { "id": "B1", "type": "hypothese", "libelle": "Services par semaine", "valeur": 6, "fourchette": [4, 10], "justification": "5 midis en semaine + 1 soirée ou événement.", "critique": true, "source": null },
+            { "id": "B2", "type": "hypothese", "libelle": "Couverts par service à pleine activité", "valeur": 70, "fourchette": [40, 120], "justification": "Environ 1 burger par minute sur 1 h 30 de rush.", "critique": true, "source": null },
+            { "id": "B3", "type": "hypothese", "libelle": "Ticket moyen HT", "valeur": 12, "fourchette": [9, 16], "critique": true, "source": "https://modelesdebusinessplan.com/blogs/infos/chiffre-affaire-food-truck-france" },
+            { "id": "B4", "type": "hypothese", "libelle": "Semaines d'activité par an", "valeur": 45, "fourchette": [40, 50], "critique": false, "source": null },
+            { "id": "B5", "type": "calcul", "libelle": "CA à pleine activité", "formule": "6 × 70 × 12 € × 45", "valeur": 227000 },
+            { "id": "B6", "type": "hypothese", "libelle": "Remplissage moyen la première année", "valeur": 0.55, "fourchette": [0.35, 0.75], "justification": "Le temps de trouver les bons emplacements et de fidéliser.", "critique": true, "source": null },
+            { "id": "B7", "type": "calcul", "libelle": "CA année 1", "formule": "227 k€ × 55 %", "valeur": 125000 }
+          ]
+        },
+        "top_down": {
+          "libelle": "Par le marché local",
+          "etapes": [
+            { "id": "T1", "type": "hypothese", "libelle": "Actifs travaillant dans les zones desservies", "valeur": 30000, "fourchette": [15000, 50000], "critique": true, "source": null },
+            { "id": "T2", "type": "hypothese", "libelle": "Part qui achète au food truck au moins une fois par semaine", "valeur": 0.02, "fourchette": [0.01, 0.05], "critique": true, "source": null },
+            { "id": "T3", "type": "calcul", "libelle": "Repas par semaine", "formule": "30 000 × 2 %", "valeur": 600 },
+            { "id": "T4", "type": "calcul", "libelle": "CA année 1", "formule": "600 × 12 € × 45 × ajustement montée en charge 0,4", "valeur": 130000 }
+          ]
+        }
+      },
+      "regle_conclusion": "Retenir le minimum des deux approches.",
+      "pieges_frequents": [
+        "Compter 7 jours sur 7 et 52 semaines",
+        "Oublier la météo et la saisonnalité",
+        "Confondre TTC et HT (TVA de 10 % sur la restauration à emporter chaude)"
+      ],
+      "sanity_check": "125 k€ / (45 × 6) = environ 460 € par service : cohérent avec les 300 à 800 € par jour publiés pour un food truck urbain."
+    },
+
+    {
+      "id": "ALI-009",
+      "theme": "ALI",
+      "type_question": "ca_entreprise",
+      "niveau": "debutant",
+      "question": "Quel est le chiffre d'affaires annuel d'une boulangerie de quartier ?",
+      "unite": "euros TTC par an",
+      "resultat_reference": 450000,
+      "fourchette_resultat": [250000, 800000],
+      "valeur_publiee": {
+        "valeur": "400 à 500 k€ en moyenne selon les sources",
+        "sources": [
+          "https://propulsebyca.fr/idees-business/boulangerie/marche-boulangerie",
+          "https://modelesdebusinessplan.com/blogs/infos/consommation-pain-france"
+        ]
+      },
+      "etapes": [
+        { "id": 1, "type": "hypothese", "libelle": "Clients par jour", "valeur": 300, "fourchette": [150, 500], "justification": "Pic le matin et en fin de journée.", "critique": true, "source": "https://modelesdebusinessplan.com/blogs/infos/marche-boulangerie-france" },
+        { "id": 2, "type": "hypothese", "libelle": "Ticket moyen TTC", "valeur": 5, "fourchette": [3, 8], "critique": true, "source": "https://modelesdebusinessplan.com/blogs/infos/marche-boulangerie-france" },
+        { "id": 3, "type": "hypothese", "libelle": "Jours d'ouverture", "valeur": 300, "fourchette": [280, 330], "critique": false, "source": null },
+        { "id": 4, "type": "calcul", "libelle": "CA annuel", "formule": "300 × 5 € × 300", "valeur": 450000 }
+      ],
+      "structures_alternatives": [
+        "Par la zone de chalandise : 2 000 habitants par boulangerie × dépense annuelle en boulangerie par habitant"
+      ],
+      "pieges_frequents": [
+        "Ne compter que les baguettes (environ 1 €) et oublier viennoiseries, pâtisseries, sandwichs",
+        "Compter 7 jours sur 7"
+      ],
+      "sanity_check": "450 k€ / 2 000 habitants = 225 € par habitant et par an, soit environ 4 € par semaine : plausible."
+    },
+
+    {
+      "id": "ALI-010",
+      "theme": "ALI",
+      "type_question": "prix",
+      "niveau": "intermediaire",
+      "question": "Votre burger signature vous coûte 4,20 € HT en matières premières. À quel prix le vendre sur votre carte, dans un restaurant traditionnel ?",
+      "unite": "euros TTC",
+      "resultat_reference": 15.9,
+      "fourchette_resultat": [13, 19],
+      "donnees_fournies": { "cout_matiere_ht": 4.2 },
+      "approches": {
+        "cout_de_revient": {
+          "libelle": "Plancher : coût matière × coefficient",
+          "etapes": [
+            { "id": "C1", "type": "hypothese", "libelle": "Ratio coût matière visé (food cost)", "valeur": 0.3, "fourchette": [0.25, 0.35], "justification": "En restaurant traditionnel, on vise 25 à 30 % de coût matière.", "carte_liee": "REP-FOOD-COST", "critique": true, "source": "https://www.fiducial.fr/Pointex-logiciel-caisse/Blog-pour-les-professionnels-de-la-restauration/Pourquoi-la-marge-est-elle-essentielle-pour-votre-restaurant" },
+            { "id": "C2", "type": "calcul", "libelle": "Prix HT minimum", "formule": "4,20 € / 30 %", "valeur": 14 },
+            { "id": "C3", "type": "hypothese", "libelle": "TVA restauration sur place", "valeur": 0.1, "fourchette": [0.1, 0.1], "carte_liee": "REP-TVA-RESTAURATION", "critique": true, "source": null },
+            { "id": "C4", "type": "calcul", "libelle": "Prix TTC", "formule": "14 € × 1,10", "valeur": 15.4 }
+          ]
+        },
+        "concurrence": {
+          "libelle": "Positionnement face aux concurrents",
+          "etapes": [
+            { "id": "P1", "type": "hypothese", "libelle": "Prix d'un burger en restaurant traditionnel dans la zone", "valeur": 16, "fourchette": [13, 20], "justification": "Burger frites en brasserie ou restaurant de quartier.", "critique": true, "source": null }
+          ]
+        },
+        "valeur": {
+          "libelle": "Arrondi et perception",
+          "etapes": [
+            { "id": "V1", "type": "hypothese", "libelle": "Prix psychologique", "valeur": 15.9, "fourchette": [14.9, 16.9], "justification": "Juste sous le seuil de 16 €, au niveau du marché, au-dessus du plancher.", "critique": false, "source": null }
+          ]
+        }
+      },
+      "regle_conclusion": "Le prix doit être au-dessus du plancher (coût matière / food cost visé) et aligné ou justifié face à la concurrence.",
+      "pieges_frequents": [
+        "Oublier la TVA",
+        "Appliquer le coefficient sur un prix TTC",
+        "Ne considérer que le coût matière, sans regarder les prix du marché",
+        "Prendre un coefficient de 2 (food cost 50 %), insoutenable avec les charges de personnel et le loyer"
+      ],
+      "relances_recruteur": [
+        "Pourquoi pas 12 € pour attirer du monde ?",
+        "Votre prix couvre-t-il aussi le personnel et le loyer ?"
+      ],
+      "sanity_check": "15,90 € TTC = 14,45 € HT, soit un food cost de 29 % : dans la norme."
+    },
+
+    {
+      "id": "ENV-001",
+      "theme": "ENV",
+      "type_question": "prix",
+      "niveau": "expert",
+      "question": "Vous lancez dans le Var un service de location de chèvres pour débroussailler les terrains, en alternative à la débroussailleuse. À quel prix vendez-vous ce service ?",
+      "unite": "euros HT par m² et par an",
+      "resultat_reference": 0.3,
+      "fourchette_resultat": [0.15, 0.6],
+      "valeur_publiee": {
+        "valeur": "Des prestataires d'écopâturage facturent 0,20 à 0,40 € par m² en contrat annuel",
+        "sources": [
+          "https://crapal.fr/wp-content/uploads/2023/04/Fiche-economique-n°1.pdf"
+        ]
+      },
+      "segments_attendus": ["coûts du service", "prix de la concurrence (débroussaillage mécanique)", "valeur pour le client"],
+      "approches": {
+        "cout_de_revient": {
+          "libelle": "Plancher : coûts pour 1 hectare (10 000 m²) sur une saison, plus marge",
+          "etapes": [
+            { "id": "C1", "type": "hypothese", "libelle": "Chèvres nécessaires par hectare", "valeur": 8, "fourchette": [5, 15], "critique": true, "source": "https://modelesdebusinessplan.com/blogs/infos/elevage-caprin-estimation-budget-outil" },
+            { "id": "C2", "type": "hypothese", "libelle": "Prix d'achat d'une chèvre", "valeur": 150, "fourchette": [100, 250], "critique": false, "source": "https://modelesdebusinessplan.com/blogs/infos/elevage-caprin-estimation-budget-outil" },
+            { "id": "C3", "type": "calcul", "libelle": "Amortissement du troupeau (6 ans)", "formule": "8 × 150 € / 6", "valeur": 200 },
+            { "id": "C4", "type": "hypothese", "libelle": "Entretien par chèvre et par an (vétérinaire, complément alimentaire, assurance)", "valeur": 80, "fourchette": [50, 150], "critique": true, "source": null },
+            { "id": "C5", "type": "calcul", "libelle": "Entretien du troupeau", "formule": "8 × 80 €", "valeur": 640 },
+            { "id": "C6", "type": "hypothese", "libelle": "Clôture mobile + électrificateur, amortis sur 5 ans", "valeur": 200, "fourchette": [100, 400], "critique": false, "source": null },
+            { "id": "C7", "type": "hypothese", "libelle": "Visites de surveillance (1 par semaine pendant 26 semaines, 45 min trajet compris, à 30 €/h)", "valeur": 600, "fourchette": [400, 1500], "justification": "Les prestataires visitent leurs sites environ une fois par semaine.", "critique": true, "source": "https://crapal.fr/wp-content/uploads/2023/04/Fiche-economique-n°1.pdf" },
+            { "id": "C8", "type": "hypothese", "libelle": "Transport des animaux (pose et dépose)", "valeur": 600, "fourchette": [300, 1000], "critique": false, "source": null },
+            { "id": "C9", "type": "calcul", "libelle": "Coût total par hectare et par an", "formule": "200 + 640 + 200 + 600 + 600", "valeur": 2240 },
+            { "id": "C10", "type": "hypothese", "libelle": "Marge", "valeur": 0.25, "fourchette": [0.15, 0.4], "critique": false, "source": null },
+            { "id": "C11", "type": "calcul", "libelle": "Prix plancher", "formule": "2 240 € × 1,25 / 10 000 m²", "valeur": 0.28 }
+          ]
+        },
+        "concurrence": {
+          "libelle": "Prix du débroussaillage mécanique",
+          "etapes": [
+            { "id": "P1", "type": "hypothese", "libelle": "Débroussaillage à la débroussailleuse, par passage", "valeur": 0.45, "fourchette": [0.25, 0.65], "critique": true, "source": "https://www.prix-travaux-m2.com/prix-debroussaillage.php" },
+            { "id": "P2", "type": "hypothese", "libelle": "Gyrobroyage sur grande surface, par passage", "valeur": 0.3, "fourchette": [0.1, 0.5], "critique": false, "source": "https://blog.trustup.be/fr/?p=14321" }
+          ]
+        },
+        "valeur": {
+          "libelle": "Valeur pour le client",
+          "etapes": [
+            { "id": "V1", "type": "hypothese", "libelle": "Arguments de valeur", "valeur": null, "justification": "Entretien continu sur la saison (et non un passage ponctuel), pas de bruit, pas de carburant, image écologique pour les communes et entreprises. Dans le Var, les obligations légales de débroussaillement (OLD) imposent l'entretien autour des habitations, avec astreinte possible en cas de non-respect.", "critique": true, "source": "https://www.prix-travaux-m2.com/prix-debroussaillage.php" }
+          ]
+        }
+      },
+      "regle_conclusion": "Prix entre le plancher de coûts (environ 0,28 €/m²/an) et le prix d'un passage de débroussailleuse (environ 0,45 €/m²). Proposition : 0,30 €/m²/an, avec un forfait minimum (ex. 600 € HT) pour les petits terrains, car transport et clôture coûtent presque autant pour 1 000 m² que pour 1 ha.",
+      "pieges_frequents": [
+        "Oublier le temps de surveillance, qui est le premier poste de coût",
+        "Facturer au m² sans forfait minimum : un petit terrain devient déficitaire",
+        "Ignorer que les chèvres ne conviennent pas à tous les terrains (végétation trop dure, terrain non clôturable)",
+        "Comparer un prix annuel (chèvres) avec un prix par passage (débroussailleuse) sans le dire"
+      ],
+      "relances_recruteur": [
+        "Qui sont vos clients : particuliers, communes, entreprises ? Le prix est-il le même ?",
+        "Que se passe-t-il pour un terrain de 500 m² ?",
+        "Pourquoi un client vous paierait-il plus cher qu'un débroussailleur ?",
+        "Combien d'hectares faut-il pour vous verser un SMIC ?"
+      ],
+      "sanity_check": "À 0,30 €/m², un hectare rapporte 3 000 €/an pour environ 2 240 € de coûts. Il faut environ 25 à 30 hectares sous contrat pour dégager un revenu proche d'un SMIC : c'est cohérent avec le fait que beaucoup de prestataires combinent écopâturage et élevage.",
+      "suite_possible": {
+        "question": "Combien d'hectares devez-vous signer pour atteindre 50 000 € de chiffre d'affaires, et combien de chèvres cela représente-t-il ?",
+        "type_question": "ca_entreprise"
+      }
+    }
+  ]
+}

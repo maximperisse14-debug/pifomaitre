@@ -1,0 +1,221 @@
+{
+  "id": "BIZ-007",
+  "type_question": "ca_entreprise",
+  "question": "Vous créez une société de réparation de fenêtres à Paris. Quel chiffre d'affaires pouvez-vous espérer la première année ?",
+  "theme": "Business & entrepreneuriat",
+  "niveau": "expert",
+  "unite": "euros HT par an",
+  "questions_liees": ["VIL-042"],
+
+  "resultat_reference": 140000,
+  "fourchette_resultat": [80000, 250000],
+  "regle_conclusion": "Retenir le minimum des deux approches : la première année, c'est la capacité et la notoriété qui limitent, pas la taille du marché.",
+
+  "segments_attendus": [
+    "parc de fenêtres (logements + non résidentiel)",
+    "fréquence de panne / besoin de réparation",
+    "prix moyen d'une intervention",
+    "part de marché ou capacité de l'équipe"
+  ],
+
+  "approches": {
+    "top_down": {
+      "libelle": "Par la taille du marché",
+      "etapes": [
+        {
+          "id": "T1",
+          "type": "hypothese",
+          "libelle": "Nombre de logements à Paris (toutes catégories)",
+          "valeur": 1370000,
+          "fourchette": [1200000, 1500000],
+          "justification": "Environ 1,37 M de logements, dont environ 8 % vacants et 8 % de résidences secondaires. Environ 1,1 M de résidences principales.",
+          "source": "INSEE, recensement 2015 (https://www.insee.fr/fr/statistiques/3571604) ; INSEE 2022 : 1 125 000 résidences principales (https://www.insee.fr/fr/statistiques/8985288)",
+          "carte_liee": "REP-PARIS-LOGEMENTS",
+          "critique": true
+        },
+        {
+          "id": "T2",
+          "type": "hypothese",
+          "libelle": "Fenêtres par logement",
+          "valeur": 4,
+          "fourchette": [3, 5],
+          "justification": "Les logements parisiens comptent en moyenne 2,7 pièces ; on ajoute cuisine et salle de bain.",
+          "source": "INSEE, Enquête Logement 2013 (https://www.insee.fr/fr/statistiques/fichier/version-html/1285809/ina_17.pdf)",
+          "critique": true
+        },
+        {
+          "id": "T3",
+          "type": "hypothese",
+          "libelle": "Majoration pour le non résidentiel (bureaux, commerces, écoles…)",
+          "valeur": 1.4,
+          "fourchette": [1.2, 1.6],
+          "justification": "Paris concentre beaucoup de bureaux. Hypothèse d'estimation, pas de chiffre publié.",
+          "critique": false
+        },
+        {
+          "id": "T4",
+          "type": "calcul",
+          "libelle": "Parc de fenêtres à Paris",
+          "formule": "1,37 M × 4 × 1,4",
+          "valeur": 7700000
+        },
+        {
+          "id": "T5",
+          "type": "hypothese",
+          "libelle": "Part des fenêtres nécessitant une réparation chaque année",
+          "valeur": 0.03,
+          "fourchette": [0.01, 0.06],
+          "justification": "Une fenêtre dure 30 à 40 ans (PVC) ; on suppose 1 à 2 pannes réparables (poignée, crémone, vitrage, joints) sur sa durée de vie. Hypothèse d'estimation.",
+          "source": "Durée de vie : https://www.prix-pose.com/magazine/changer-fenetre",
+          "critique": true
+        },
+        {
+          "id": "T6",
+          "type": "calcul",
+          "libelle": "Interventions de réparation par an à Paris",
+          "formule": "7,7 M × 3 %",
+          "valeur": 230000
+        },
+        {
+          "id": "T7",
+          "type": "hypothese",
+          "libelle": "Panier moyen d'une intervention (HT)",
+          "valeur": 200,
+          "fourchette": [100, 400],
+          "justification": "Poignée 70 à 90 €, crémone 150 à 250 €, vitrage double 80 à 130 €/m², ouvrant 80 à 200 € ; fourchette générale 100 à 1 000 € par intervention. Prix parisiens plutôt dans le haut.",
+          "source": "Obat, prix réparation fenêtre 2026 (https://travaux.obat.fr/guides/prix-reparation-fenetre/)",
+          "carte_liee": "REP-PRIX-REPARATION-FENETRE",
+          "critique": true
+        },
+        {
+          "id": "T8",
+          "type": "calcul",
+          "libelle": "Taille du marché de la réparation de fenêtres à Paris",
+          "formule": "230 000 × 200 €",
+          "valeur": 46000000
+        },
+        {
+          "id": "T9",
+          "type": "hypothese",
+          "libelle": "Part de marché la première année",
+          "valeur": 0.003,
+          "fourchette": [0.001, 0.01],
+          "justification": "Nouvel entrant sans notoriété face à des centaines d'artisans et de plateformes de dépannage.",
+          "critique": true
+        },
+        {
+          "id": "T10",
+          "type": "calcul",
+          "libelle": "Chiffre d'affaires année 1 (approche marché)",
+          "formule": "46 M€ × 0,3 %",
+          "valeur": 140000
+        }
+      ]
+    },
+
+    "bottom_up": {
+      "libelle": "Par la capacité de l'équipe",
+      "etapes": [
+        {
+          "id": "B1",
+          "type": "hypothese",
+          "libelle": "Nombre de techniciens",
+          "valeur": 2,
+          "fourchette": [1, 3],
+          "justification": "Le fondateur + un salarié ou associé au lancement.",
+          "critique": true
+        },
+        {
+          "id": "B2",
+          "type": "hypothese",
+          "libelle": "Interventions par technicien et par jour",
+          "valeur": 4,
+          "fourchette": [3, 6],
+          "justification": "Déplacements, stationnement et diagnostic à Paris : environ 1 h 30 à 2 h par intervention.",
+          "critique": true
+        },
+        {
+          "id": "B3",
+          "type": "hypothese",
+          "libelle": "Jours travaillés par an",
+          "valeur": 220,
+          "fourchette": [200, 240],
+          "justification": "Chiffre repère : environ 220 jours ouvrés par an.",
+          "carte_liee": "REP-JOURS-OUVRES",
+          "critique": false
+        },
+        {
+          "id": "B4",
+          "type": "hypothese",
+          "libelle": "Panier moyen (HT)",
+          "valeur": 200,
+          "fourchette": [100, 400],
+          "justification": "Même valeur que T7.",
+          "critique": true
+        },
+        {
+          "id": "B5",
+          "type": "calcul",
+          "libelle": "Chiffre d'affaires maximal (planning plein)",
+          "formule": "2 × 4 × 220 × 200 €",
+          "valeur": 352000
+        },
+        {
+          "id": "B6",
+          "type": "hypothese",
+          "libelle": "Taux de remplissage moyen la première année",
+          "valeur": 0.4,
+          "fourchette": [0.25, 0.6],
+          "justification": "Montée en charge progressive : quelques interventions par semaine au début, planning plus rempli en fin d'année.",
+          "critique": true
+        },
+        {
+          "id": "B7",
+          "type": "calcul",
+          "libelle": "Chiffre d'affaires année 1 (approche capacité)",
+          "formule": "352 k€ × 40 %",
+          "valeur": 140000
+        }
+      ]
+    }
+  },
+
+  "structures_alternatives": [
+    "Par les clients : nombre de syndics et gestionnaires d'immeubles × contrats annuels",
+    "Par la demande en ligne : recherches mensuelles « réparation fenêtre Paris » × taux de conversion × panier moyen",
+    "Inclure le remplacement de fenêtres (marché bien plus gros mais plus capitalistique) : à accepter si le candidat le justifie"
+  ],
+
+  "pieges_frequents": [
+    "Viser 5 ou 10 % de part de marché dès la première année",
+    "Oublier la capacité de l'équipe et la montée en charge",
+    "Confondre réparation (100 à 400 €) et remplacement (environ 1 000 € la fenêtre posée)",
+    "Confondre nombre de fenêtres et nombre d'interventions (une intervention peut concerner plusieurs fenêtres)",
+    "Oublier le non résidentiel",
+    "Donner un chiffre d'affaires TTC au lieu de HT"
+  ],
+
+  "relances_recruteur": [
+    "Avec deux techniciens, est-ce que votre part de marché est tenable ?",
+    "Combien d'interventions par jour à Paris, avec la circulation ?",
+    "Comment allez-vous trouver vos premiers clients ?",
+    "Et si on ajoutait le remplacement de fenêtres, comment changerait votre estimation ?"
+  ],
+
+  "sanity_check": {
+    "verifications": [
+      "Les deux approches donnent environ 140 k€ : elles se recoupent.",
+      "Recoupement du taux de renouvellement : environ 10,3 M de fenêtres vendues en France en 2023, dont près de 80 % en rénovation, soit environ 8 M de remplacements par an. Paris pèse environ 3,6 % des logements français, soit environ 300 000 remplacements par an, environ 4 % du parc parisien. Cohérent avec une durée de vie de 30 ans.",
+      "140 k€ pour 2 personnes, c'est environ 70 k€ par personne : plausible pour un artisan en lancement."
+    ],
+    "sources": [
+      "https://codifab.fr/uploads/media/66df12f0de15e/petp-edmf2324-synthese-presse-vf.pdf",
+      "https://www.batiweb.com/actualites/dossier-thematique/le-marche-de-la-fenetre-se-porte-bien-mais-jusqu-a-quand-35378"
+    ]
+  },
+
+  "suite_possible": {
+    "question": "Combien de techniciens faut-il embaucher pour atteindre 1 M€ de chiffre d'affaires en année 3 ?",
+    "type_question": "ca_entreprise"
+  }
+}
