@@ -24,6 +24,8 @@ L'idée vient de Chess.com : on joue gratuitement, et on paie pour comprendre se
 
 Chaque chiffre de correction est **sourcé**. Les hypothèses sans source publiée sont signalées (`source: null`).
 
+**Règle des corrigés : calcul mental.** Tous les corrigés (parties, cartes, entretien IA) suivent la démarche d'un humain qui calcule de tête : valeurs arrondies faciles (2 M d'habitants à Paris plutôt que 2,07 M, 2 personnes par logement plutôt que 1,84, donc 1 M de logements) et calculs intermédiaires arrondis (4,8 M ≈ 5 M). La valeur précise et sourcée est gardée à part dans le champ `valeur_precise`.
+
 ## Modèle payant
 
 | Formule | Prix indicatif | Contenu |

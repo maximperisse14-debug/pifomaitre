@@ -10,6 +10,7 @@ Proposition du 14/12/2026, en attente de validation.
 > - 8 thèmes et 4 types de questions : volume, taille de marché, chiffre d'affaires, fixation de prix.
 > - Chaque chiffre doit être sourcé avec un lien. Signale clairement toute hypothèse sans source publiée.
 > - Toute correction suit le format JSON de la banque de questions, avec approches top-down et bottom-up quand c'est pertinent.
+> - Tous les corrigés, entretien IA ou non, suivent la démarche d'un humain en calcul mental : valeurs arrondies faciles (2 M au lieu de 2,1 M) et calculs intermédiaires arrondis ; la valeur précise et sourcée va dans `valeur_precise`.
 > - Priorité à une première version simple : entraînement, cartes, quelques parties classées.
 
 ## Tâches planifiées facultatives
