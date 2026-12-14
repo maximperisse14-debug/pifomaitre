@@ -6,10 +6,22 @@ L'idée vient de Chess.com : on joue gratuitement, et on paie pour comprendre se
 
 ## Modules
 
-1. **Parties d'estimation.** Une question, un chrono, le joueur saisit ses étapes. L'appli les compare à la correction de référence et montre où il a dévié (« ton erreur vient de l'étape 2 »).
+1. **Parties d'estimation.** Une question, un chrono, le joueur saisit ses étapes. L'appli les compare à la correction de référence et montre où il a dévié (« ton erreur vient de l'étape 2 »). Trois niveaux de difficulté (voir plus bas).
 2. **« Mes ordres de grandeur ».** Des cartes à swiper avec les chiffres repères (population, nombre de foyers, prix moyens…). Elles reviennent vides en rappels espacés (J+1, J+3, J+7, J+30) ; une carte ratée repart à J+1. Réponse à ±20 % = juste, bon ordre de grandeur (×10) = points partiels.
 3. **Fiches méthodes.** Calcul mental rapide : pourcentages, multiplier par 25 ou 125, puissances de 10, arrondis. Une astuce gratuite par jour, la bibliothèque complète en payant.
 4. **Entretien IA vocal (payant uniquement).** L'IA joue le recruteur : 10 à 30 s de réflexion, le candidat parle, l'IA le challenge sur ses hypothèses. Un second appel (texte) produit un rapport noté. Voir [prompts/entretien-ia.md](prompts/entretien-ia.md).
+
+## Les 3 niveaux de difficulté
+
+| Niveau | Ce que voit le joueur | Chrono | Récompense |
+|---|---|---|---|
+| Débutant | Toutes les étapes sont indiquées. Le joueur entre les chiffres, le total se calcule automatiquement. | 3 min | XP |
+| Entraîné | La structure est donnée en indice (noms des étapes). Le joueur choisit les chiffres et fait le calcul lui-même. | 3 min | XP (plus que Débutant) |
+| Pro | Aucune indication : structure, hypothèses et calcul de tête, comme en entretien. | 2 min | Elo |
+
+- **Seules les parties Pro sont classées** et comptent pour l'Elo et le classement. Un Elo pondéré par niveau se contournerait (enchaîner des parties faciles pour grimper), et trois classements séparés diviseraient une communauté encore petite.
+- **Débutant et Entraîné rapportent de l'XP** (niveau du joueur) et **débloquent l'accès au Pro**, par exemple après 10 parties Entraîné réussies.
+- Le diagnostic « ton erreur vient de l'étape N » est automatique en Débutant. En Entraîné et Pro, le joueur peut écrire son raisonnement, qui est analysé pour le débrief.
 
 ## Les 4 types de questions
 
@@ -30,7 +42,7 @@ Chaque chiffre de correction est **sourcé**. Les hypothèses sans source publi�
 
 | Formule | Prix indicatif | Contenu |
 |---|---|---|
-| Gratuit | 0 € | Quelques parties classées par jour, 1 analyse complète, 1 astuce, cartes de base |
+| Gratuit | 0 € | Quelques parties Pro (classées) par jour, 1 analyse complète, 1 astuce, cartes de base |
 | Premium | ~7 €/mois | Parties et analyses illimitées, toutes les fiches, profil de biais, plus de cartes |
 | Premium+ | ~15 €/mois | Premium + 10 entretiens IA par mois |
 | À l'unité | 1,99 € / 7,99 € les 5 | Entretiens IA supplémentaires |
